@@ -220,6 +220,14 @@ class _ClassicHomeScreenState extends State<ClassicHomeScreen> {
                         ),
                       ),
                       _QuickAccessCard(
+                        icon: Icons.link_rounded,
+                        label: 'Importar URL',
+                        onTap: () => AppShellController.instance.goTo(
+                          AppShellTab.search,
+                          searchMode: SearchMode.fromUrl,
+                        ),
+                      ),
+                      _QuickAccessCard(
                         icon: Icons.calendar_today_rounded,
                         label: 'Plan semanal',
                         onTap: () => AppShellController.instance

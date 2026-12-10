@@ -1,5 +1,6 @@
 import 'package:aikitchen/AI/by_ingredients/find_by_ingredients.dart';
 import 'package:aikitchen/AI/by_name/find_by_name.dart';
+import 'package:aikitchen/AI/from_url/recipe_from_url.dart';
 import 'package:aikitchen/navigation/app_shell_controller.dart';
 import 'package:aikitchen/screens/recetario_screen.dart';
 import 'package:aikitchen/theme/cooking_theme.dart';
@@ -7,8 +8,8 @@ import 'package:aikitchen/widgets/diet_preferences.dart';
 import 'package:aikitchen/widgets/ui/ui.dart';
 import 'package:flutter/material.dart';
 
-/// Centro de búsqueda con tres modos: por nombre, por ingredientes y el
-/// recetario que trae la app. Cada modo
+/// Centro de búsqueda con cuatro modos: por nombre, por ingredientes, desde
+/// una URL y el recetario que trae la app. Cada modo
 /// conserva su estado al cambiar de modo, gracias al `IndexedStack`.
 ///
 /// Como todos los destinos del armazón, este widget se construye una sola vez
@@ -29,12 +30,14 @@ class _SearchHubState extends State<SearchHub> {
   static const _modes = [
     SearchMode.byName,
     SearchMode.byIngredients,
+    SearchMode.fromUrl,
     SearchMode.recetario,
   ];
 
   static const _labels = {
     SearchMode.byName: 'Por nombre',
     SearchMode.byIngredients: 'Por ingredientes',
+    SearchMode.fromUrl: 'Desde una URL',
     SearchMode.recetario: 'Recetario',
   };
 
@@ -93,6 +96,7 @@ class _SearchHubState extends State<SearchHub> {
               children: const [
                 FindByName(),
                 FindByIngredients(),
+                RecipeFromUrl(),
                 RecetarioScreen(),
               ],
             ),

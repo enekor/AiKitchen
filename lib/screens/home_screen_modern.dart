@@ -483,6 +483,17 @@ class _ModernHomeScreenState extends State<ModernHomeScreen> {
           horizontal: true,
           onTap: () => _goSearch(SearchMode.recetario),
         ),
+        const SizedBox(height: Spacing.md),
+        _ActionTile(
+          icon: Icons.link_rounded,
+          title: 'Importar desde URL',
+          subtitle: 'Pega el enlace de una receta',
+          background: scheme.surfaceContainerHigh,
+          foreground: scheme.onSurface,
+          iconColor: scheme.primary,
+          horizontal: true,
+          onTap: () => _goSearch(SearchMode.fromUrl),
+        ),
       ],
     );
   }

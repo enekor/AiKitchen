@@ -39,6 +39,31 @@ Estructura obligatoria:
   ) =>
       '$basePrompt numero de recetas: $numRecetas, idioma de las recetas: $idioma, tipo de cocina especifica: $tipoReceta, tono de los pasos de la receta: $tono, nombre de la receta que quiere el usuario: $nombreReceta';
 
+  /// Saca la receta del texto de una página web. [textoPagina] es el texto
+  /// ya limpio de HTML (ver `HtmlTextExtractor`).
+  static String recipeFromWebTextPrompt(
+    String textoPagina,
+    String tono,
+    String idioma,
+  ) =>
+      '''
+Te paso el texto de una página web que contiene una receta de cocina. Extrae esa receta
+y devuélvela en el formato JSON base, con una lista de una sola receta.
+
+Reglas:
+- Respeta los ingredientes, cantidades y pasos de la página; no te inventes la receta.
+- Si algún dato no aparece (calorías, tiempo, raciones), estímalo de forma razonable.
+- Ignora menús, comentarios, publicidad y cualquier texto que no sea la receta.
+- Idioma de la receta: $idioma
+- Tono de los pasos de la receta: $tono
+- Si en el texto no hay ninguna receta, responde {"recetas": []}
+
+Texto de la página:
+"""
+$textoPagina
+"""
+''';
+
   /// Categorías permitidas para agrupar la lista de la compra por pasillo.
   /// Deben coincidir exactamente con los nombres de [CartCategory].
   static const String categoriasPermitidas =
